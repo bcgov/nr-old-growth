@@ -90,7 +90,7 @@
     "fast-uri": "^4.1.5",
     "deepmerge": "4.1.2",
     "minimatch": "^11.0.4",
-    "glob": "14.0.2",
+    "glob": "14.0.6",
     "@nestjs/platform-express": {
       "express": "5.2.1"
     }
