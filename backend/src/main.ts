@@ -3,6 +3,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import 'dotenv/config';
 import { ConsoleLogger, Logger, ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import helmet from 'helmet';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -14,6 +15,26 @@ async function bootstrap() {
   });
 
   const logger = new Logger('Bootstrap');
+
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  );
+
+  app.use(
+    (
+      _req: unknown,
+      res: { setHeader: (name: string, value: string) => void },
+      next: () => void,
+    ) => {
+      res.setHeader(
+        'Permissions-Policy',
+        'geolocation=(), microphone=(), camera=()',
+      );
+      next();
+    },
+  );
 
   // Parse environment-provided origin lists (comma-separated) and normalize
   const parseOrigins = (env?: string | undefined) =>
