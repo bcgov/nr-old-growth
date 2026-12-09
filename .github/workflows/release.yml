@@ -34,7 +34,7 @@ jobs:
       # Backend and database images for the release's commit (last built digest if this commit built none)
       - name: Resolve images
         id: tracker
-        uses: bcgov/actions/image-tracker@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
+        uses: bcgov/actions/image-tracker@32a9fac5afe745cca5b5ea52daf84261eaadf4b4 # v0.17.1
         with:
           packages: |
             backend
@@ -67,7 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Deploy Init
-        uses: bcgov/actions-openshift/deployer@28318bca9a41c2b87533eeac7079b9ed1d7e8e73 # v0.12.0
+        uses: bcgov/actions-openshift/deployer@4f90febac02688f457ab02f1b596aa069a118280 # v0.13.0
         with:
           file: common/openshift.init.yml
           oc_namespace: ${{ secrets.OC_NAMESPACE }}
@@ -78,7 +78,7 @@ jobs:
           parameters: -p ZONE=${{ env.ZONE }} -p NAME=${{ github.event.repository.name }}
 
       - name: Deploy Database
-        uses: bcgov/actions-openshift/deployer@28318bca9a41c2b87533eeac7079b9ed1d7e8e73 # v0.12.0
+        uses: bcgov/actions-openshift/deployer@4f90febac02688f457ab02f1b596aa069a118280 # v0.13.0
         with:
           file: .github/openshift/deploy.database.yml
           oc_namespace: ${{ secrets.OC_NAMESPACE }}
@@ -100,7 +100,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Deploys
-        uses: bcgov/actions-openshift/deployer@28318bca9a41c2b87533eeac7079b9ed1d7e8e73 # v0.12.0
+        uses: bcgov/actions-openshift/deployer@4f90febac02688f457ab02f1b596aa069a118280 # v0.13.0
         with:
           file: .github/openshift/deploy.backend.yml
           oc_namespace: ${{ secrets.OC_NAMESPACE }}
@@ -149,6 +149,6 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 1
     steps:
-      - uses: bcgov/actions/workflow-results@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
+      - uses: bcgov/actions/workflow-results@32a9fac5afe745cca5b5ea52daf84261eaadf4b4 # v0.17.1
         with:
           needs: ${{ toJson(needs) }}
