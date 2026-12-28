@@ -94,13 +94,16 @@ jobs:
     name: Image Build
     runs-on: ubuntu-26.04
     permissions:
+      contents: read
       packages: write
+      id-token: write
+      attestations: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Build Backend Image
-        uses: bcgov/actions/builder@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
+        uses: bcgov/actions/builder@68db312349ef446f5d833baa4dd89a39ed1e5e1b # v1.1.0
         with:
           context: ./backend
           file: ./backend/Dockerfile
@@ -110,7 +113,7 @@ jobs:
           triggers: backend/
 
       - name: Build Database Image
-        uses: bcgov/actions/builder@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
+        uses: bcgov/actions/builder@68db312349ef446f5d833baa4dd89a39ed1e5e1b # v1.1.0
         with:
           context: ./database
           file: ./database/Dockerfile
