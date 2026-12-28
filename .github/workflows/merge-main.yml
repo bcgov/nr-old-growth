@@ -27,7 +27,7 @@ jobs:
     steps:
       - name: Skip issue templates and docs
         id: diff
-        uses: bcgov/actions/diff-triggers@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
+        uses: bcgov/actions/diff-triggers@0517d370207236f6552f6967916985c9c8f3b30d # v1.1.0
         with:
           triggers: |
             .
@@ -54,7 +54,7 @@ jobs:
           --health-retries 10
     steps:
       - name: Run tests
-        uses: bcgov/actions/test-and-analyse@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
+        uses: bcgov/actions/test-and-analyse@0517d370207236f6552f6967916985c9c8f3b30d # v1.1.0
         with:
           commands: |
             npm ci
@@ -107,7 +107,7 @@ jobs:
       # Walk per package. An image that was not built for this commit keeps its last digest.
       - name: Resolve images
         id: tracker
-        uses: bcgov/actions/image-tracker@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
+        uses: bcgov/actions/image-tracker@0517d370207236f6552f6967916985c9c8f3b30d # v1.1.0
         with:
           packages: |
             backend
@@ -182,6 +182,6 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 1
     steps:
-      - uses: bcgov/actions/workflow-results@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
+      - uses: bcgov/actions/workflow-results@0517d370207236f6552f6967916985c9c8f3b30d # v1.1.0
         with:
           needs: ${{ toJson(needs) }}
