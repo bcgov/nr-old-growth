@@ -19,7 +19,7 @@ jobs:
     env:
       OS_DOMAIN: apps.silver.devops.gov.bc.ca
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check Health on ${{ matrix.package }} environment
         uses: matt-ball/newman-action@170d252f10d199d75d6be4c739b48a3bd5f15ece # v2.0.0
