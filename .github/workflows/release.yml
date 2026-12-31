@@ -29,7 +29,7 @@ jobs:
       backend_digest: ${{ fromJson(steps.tracker.outputs.digests).backend }}
       database_digest: ${{ fromJson(steps.tracker.outputs.digests).database }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Backend and database images for the release's commit (last built digest if this commit built none)
       - name: Resolve images
@@ -65,7 +65,7 @@ jobs:
     environment: prod
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Deploy Init
         uses: bcgov/actions-openshift/deployer@e8dfd50e58c5b6b512ec89b93809040327ee177e # v1.1.0
         with:
@@ -98,7 +98,7 @@ jobs:
     environment: prod
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Deploys
         uses: bcgov/actions-openshift/deployer@e8dfd50e58c5b6b512ec89b93809040327ee177e # v1.1.0
         with:
